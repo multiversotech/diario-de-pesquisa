@@ -1,0 +1,47 @@
+:root {
+    --font-titulo: "Fraunces", Georgia, serif;
+    --font-corpo: "DM Sans", system-ui, sans-serif;
+    --font-codigo: "DM Mono", ui-monospace, monospace;
+}
+
+.titulo-h1 {
+    font-family: var(--font-titulo);
+    font-size: 112px;
+    line-height: 1.05;
+    font-weight: 700;
+}
+
+.titulo-h2 {
+    font-family: var(--font-titulo);
+    font-size: 72px;
+    line-height: 1.1;
+    font-weight: 600;
+}
+
+.texto-corpo {
+    font-family: var(--font-corpo);
+    font-size: 44px;
+    line-height: 1.4;
+    font-weight: 400;
+}
+
+.texto-destaque {
+    font-family: var(--font-corpo);
+    font-size: 44px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.texto-rodape {
+    font-family: var(--font-corpo);
+    font-size: 30px;
+    line-height: 1.3;
+    font-weight: 400;
+}
+
+.texto-codigo {
+    font-family: var(--font-codigo);
+    font-size: 30px;
+    line-height: 1.3;
+    font-weight: 400;
+}
