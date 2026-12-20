@@ -1,0 +1,45 @@
+/* Duas vozes: Fraunces para a nota pessoal do diário,
+   DM Sans para a interface e o registro técnico. */
+:root {
+    --font-voz: "Fraunces", Georgia, serif;
+    --font-corpo: "DM Sans", system-ui, sans-serif;
+    --font-codigo: "DM Mono", ui-monospace, monospace;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+    margin: 0
+}
+
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.2;
+    text-wrap: balance
+}
+
+h1 {
+    font: 400 clamp(2.3rem, 5.4vw, 4rem)/1.06 var(--font-voz);
+    letter-spacing: -.03em
+}
+
+h2 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -.02em
+}
+
+h3 {
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -.01em
+}
+
+h4 {
+    font-size: 1rem;
+    font-weight: 600
+}

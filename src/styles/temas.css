@@ -1,0 +1,70 @@
+/* Cores do diário: light-dark(tema claro, tema escuro) */
+:root {
+    color-scheme: light dark;
+
+    --bg: light-dark(#F5F1FC, #271C38);
+    --paper: light-dark(#FFFFFF, #35284B);
+    --ink: light-dark(#2A1B3D, #F3EDFA);
+    --muted: light-dark(#655577, #C8BADA);
+    --line: light-dark(#E6DFF0, #503F6B);
+
+    --accent: light-dark(#6D3FC4, #C0A4F0);
+    --accent-ink: light-dark(#5B32AB, #D2BDF5);
+    --on-accent: light-dark(#FFFFFF, #1C1229);
+    --tint: light-dark(#F1EBFB, #44355E);
+
+    /* Faixa do topo da página inicial */
+    --band: light-dark(#2A1B3D, #3F2B5E);
+    --bandInk: #FBF8FD;
+    --bandMuted: #E5D8F8;
+
+    /* Mapa de calor: de nenhuma a quatro ou mais entradas no dia */
+    --heat-0: rgba(255, 255, 255, .08);
+    --heat-1: light-dark(#6D3FC4, #A98AE5);
+    --heat-2: #C9B3EE;
+    --heat-3: #BDEBD9;
+    --heat-4: #F29BC4;
+
+    /* Tons dos cards: fundo, fundo forte e tinta */
+    --menta: light-dark(#CDF2E3, #28594B);
+    --menta-forte: light-dark(#93DFC2, #347A66);
+    --menta-tinta: light-dark(#0F4A39, #BDEBD9);
+    --rosa: light-dark(#FCD9E8, #673353);
+    --rosa-forte: light-dark(#F6ABCD, #8C4070);
+    --rosa-tinta: light-dark(#7A1B4B, #F9C2DB);
+    --lilas: light-dark(#E2D4FA, #503C7A);
+    --lilas-forte: light-dark(#C3A6F2, #6B4CA6);
+    --lilas-tinta: light-dark(#43208A, #DCCBFA);
+    /* Só para tags e destaques */
+    --azul: light-dark(#CFE5FF, #2A4F7C);
+    --azul-tinta: light-dark(#0F3F78, #C4DEFA);
+    --pessego: light-dark(#FFDCCB, #703F2C);
+    --pessego-tinta: light-dark(#7E2F0E, #FFCDB5);
+    --ambar: light-dark(#FDE8BC, #5B4620);
+    --ambar-forte: light-dark(#F8CE76, #74571D);
+    --ambar-tinta: light-dark(#664200, #F8D990);
+    /* Prioridade de leitura: máxima, alta e média (a baixa usa a menta) */
+    --vermelho: #C62F3D;
+    --vermelho-tinta: #FFFFFF;
+    --laranja: light-dark(#FFCFA1, #80441A);
+    --laranja-tinta: light-dark(#733000, #FFD9B5);
+    --amarelo: light-dark(#FFF0A3, #635512);
+    --amarelo-tinta: light-dark(#594800, #FAE88F);
+
+    --raio: 22px;
+    --sombra: 0 1px 2px light-dark(rgba(42, 27, 61, .05), rgba(0, 0, 0, .3)), 0 8px 24px light-dark(rgba(76, 42, 140, .08), rgba(0, 0, 0, .25));
+    --sombra-alta: 0 2px 4px light-dark(rgba(42, 27, 61, .06), rgba(0, 0, 0, .3)), 0 20px 44px light-dark(rgba(76, 42, 140, .2), rgba(0, 0, 0, .5));
+
+    /* Triagem: incluídos, em dúvida, excluídos */
+    --sim: light-dark(#1D8A64, #3FAE87);
+    --talvez: #E2A832;
+    --nao: light-dark(#B9AFC6, #8B7BA0);
+}
+
+:root[data-theme=light] {
+    color-scheme: light
+}
+
+:root[data-theme=dark] {
+    color-scheme: dark
+}

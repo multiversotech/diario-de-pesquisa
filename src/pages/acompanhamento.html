@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Acompanhamento · Diário de pesquisa</title>
+    <meta name="description" content="Acompanhamento dos registros bibliográficos da pesquisa de Mariana Sena.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E✍🏽%3C/text%3E%3C/svg%3E">
+    <script>try { const t = localStorage.getItem("diario-theme"); if (t) document.documentElement.dataset.theme = t } catch { }</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap">
+    <link rel="stylesheet" href="./styles/core.css">
+</head>
+
+<body>
+    <a class="skip" href="#main">Ir para o conteúdo</a>
+    <header class="header">
+        <div class="wrap nav-wrap">
+            <a class="brand" href="index.html"><span aria-hidden="true">✍🏽</span><span>Diário de pesquisa <small>by Mariana Sena</small></span></a>
+            <button class="menu-button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
+            <nav id="nav" aria-label="Principal">
+                <a href="index.html">Início</a>
+                <a href="diario.html">Diário</a>
+                <a href="acompanhamento.html" aria-current="page">Acompanhamento</a>
+                <a href="sobre.html">Sobre</a>
+            </nav>
+            <button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">◐</button>
+        </div>
+    </header>
+
+    <main id="main" class="inicio">
+        <noscript><p>Este site precisa de JavaScript para mostrar as entradas.</p></noscript>
+        <header class="capa"><div class="wrap">
+            <h1>Registros bibliográficos</h1>
+            <p>Quantos artigos encontrei, quantos já passaram pela triagem e quantos vou ler na íntegra. <span id="atualizado"></span></p>
+        </div></header>
+        <div class="wrap">
+        <section class="bloco painel">
+            <div class="bloco-topo"><h2>Onde busquei</h2><span class="contagem" id="total-bases"></span></div>
+            <ul class="bases" id="bases"></ul>
+        </section>
+        <section class="painel">
+            <div class="bloco-topo"><h2>Da busca à triagem</h2><a id="entrada-link" href="diario.html">Ler a entrada da triagem</a></div>
+            <ul class="funil" id="funil"></ul>
+        </section>
+        <section class="painel" id="composicao"></section>
+        <section class="painel" id="prioridades"></section>
+        <p class="nota-dados" id="situacao"></p>
+        <section class="bloco" id="triagem" hidden>
+            <div class="bloco-topo"><h2>Artigos</h2><span class="contagem" id="contagem-triagem" aria-live="polite"></span></div>
+            <div class="filtros filtros-triagem" role="search">
+                <input id="busca-triagem" type="search" placeholder="Buscar nos artigos" aria-label="Buscar nos artigos da triagem">
+                <select id="lido-triagem" aria-label="Filtrar por leitura"><option value="">Lidos e não lidos</option><option value="sim">Só lidos</option><option value="nao">Só não lidos</option></select>
+                <select id="decisao-triagem" aria-label="Filtrar por decisão"><option value="">Todas as decisões</option></select>
+                <select id="status-triagem" aria-label="Filtrar por status"><option value="">Todos os status</option></select>
+                <select id="prioridade-triagem" aria-label="Filtrar por prioridade"><option value="">Todas as prioridades</option></select>
+                <select id="eixo-triagem" aria-label="Filtrar por eixo temático"><option value="">Todos os eixos</option></select>
+                <button class="limpar" id="limpar-triagem" type="button" hidden>Limpar filtros</button>
+            </div>
+            <div class="tabela-triagem">
+                <table aria-label="Artigos da triagem">
+                    <thead><tr id="cabecalho-triagem"></tr></thead>
+                    <tbody id="linhas-triagem"></tbody>
+                </table>
+            </div>
+            <button class="mais" id="mais-triagem" type="button" hidden></button>
+        </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span>© 2026 Mariana Sena · Diário de pesquisa · Ciência da Computação</span>
+            <a href="https://github.com/mariisena">GitHub</a>
+        </div>
+    </footer>
+
+    <script src="./js/menu-toggle.js"></script>
+    <script src="./data/entradas.js"></script>
+    <script src="./data/triagem.js"></script>
+    <script src="./js/comum.js"></script>
+    <script src="./js/acompanhamento.js"></script>
+    <script src="./js/triagem.js"></script>
+</body>
+
+</html>
