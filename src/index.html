@@ -1,71 +1,83 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Diário de pesquisa</title>
-        <meta name="claude:search"
-            content="Um diário de pesquisa pessoal para registrar, dia a dia, leituras, experimentos, escrita, reuniões e ideias. Cada entrada tem data, título, tipo, etiquetas, anotações, próximos passos e referências, com busca e filtros. Uma faixa azul-escura mostra um mapa de calor da constância dos registros e a sequência de dias. Parecido com um caderno de laboratório ou um diário de bordo acadêmico.">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="./styles/core.css">
-        <link
-            href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap"
-            rel="stylesheet">
-    </head>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Diário de pesquisa · Mariana Sena</title>
+    <meta name="description" content="Diário de pesquisa aberto: leituras, decisões, dúvidas, erros e descobertas, um dia de cada vez.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E✍🏽%3C/text%3E%3C/svg%3E">
+    <script>try { const t = localStorage.getItem("diario-theme"); if (t) document.documentElement.dataset.theme = t } catch { }</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap">
+    <link rel="stylesheet" href="./styles/core.css">
+</head>
 
-    <body>
-        <header class="band">
+<body>
+    <a class="skip" href="#main">Ir para o conteúdo</a>
+    <header class="header">
+        <div class="wrap nav-wrap">
+            <a class="brand" href="index.html"><span aria-hidden="true">✍🏽</span><span>Diário de pesquisa <small>by Mariana Sena</small></span></a>
+            <button class="menu-button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
+            <nav id="nav" aria-label="Principal">
+                <a href="index.html" aria-current="page">Início</a>
+                <a href="diario.html">Diário</a>
+                <a href="acompanhamento.html">Acompanhamento</a>
+                <a href="sobre.html">Sobre</a>
+            </nav>
+            <button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">◐</button>
+        </div>
+    </header>
+
+    <main id="main" class="inicio">
+        <section class="hero">
             <div class="wrap">
                 <div>
+                    <p class="eyebrow">INICIAÇÃO CIENTÍFICA · CEUB</p>
                     <h1>Diário de pesquisa</h1>
-                    <p>Registre o que leu, testou, escreveu e pensou, um dia de cada vez. Tudo fica salvo e só você vê.
-                    </p>
+                    <h2>Entre dados,<br>código e <em>descobertas.</em></h2>
+                    <p class="intro">O que li, testei, escrevi e pensei na minha pesquisa, um dia de cada vez. É um diário aberto: pode ler à vontade.</p>
+                </div>
+                <div>
+                    <div class="mapa">
+                        <div class="heat" id="heat" role="group" aria-label="Mapa de calor das últimas 26 semanas"></div>
+                        <div class="heatcap"><span id="hFrom"></span><span>Cada quadrado é um dia; quanto mais forte, mais entradas</span><span>hoje</span></div>
+                    </div>
                     <div class="stats">
                         <div class="hot"><b id="sStreak">0</b><span>dias seguidos</span></div>
                         <div><b id="sWeek">0</b><span>entradas nesta semana</span></div>
                         <div><b id="sAll">0</b><span>entradas no total</span></div>
                     </div>
                 </div>
-                <div>
-                    <div class="heat" id="heat" role="img" aria-label="Mapa de calor das últimas 26 semanas"></div>
-                    <div class="heatcap"><span id="hFrom"></span><span>Cada quadrado é um dia; quanto mais forte, mais
-                            entradas</span><span>hoje</span></div>
-                </div>
             </div>
-        </header>
+        </section>
 
-        <main class="band">
-            <div class="wrap">
-                <section class="side" aria-label="Entradas">
-                    <div class="top">
-                        <input id="q" type="search" placeholder="Buscar nas entradas" aria-label="Buscar nas entradas">
-                        <button class="pri" id="new">Nova</button>
-                    </div>
-                    <div class="chips" id="chips"></div>
-                    <ul id="list"></ul>
-                </section>
-                <section id="ed" aria-label="Editor"></section>
+        <div class="wrap">
+        <noscript><p>Este site precisa de JavaScript para mostrar as entradas.</p></noscript>
+        <section class="bloco">
+            <div class="bloco-topo"><h2>Entradas mais recentes</h2><a href="diario.html">Ver todas no Diário</a></div>
+            <ul class="carrossel" id="recentes"></ul>
+            <div class="passar" id="passar">
+                <button type="button" id="anterior" aria-label="Entrada anterior do carrossel">←</button>
+                <span id="pontos"></span>
+                <button type="button" id="proxima" aria-label="Próxima entrada do carrossel">→</button>
             </div>
-        </main>
+        </section>
+        </div>
+    </main>
 
-        <footer class="band">
-            <div class="wrap" id="foot">Carregando seu diário…</div>
-        </footer>
+    <footer class="footer">
+        <div class="wrap">
+            <span>© 2026 Mariana Sena · Diário de pesquisa · Ciência da Computação</span>
+            <a href="https://github.com/mariisena">GitHub</a>
+        </div>
+    </footer>
 
-        <script src="./data/tipos.js"></script>
-        <script src="./data/estado.js"></script>
-        <script src="./utils/utils.js"></script>
-        <script src="./services/armazenamento.js"></script>
-        <script src="./components/filtros.js"></script>
-        <script src="./components/lista.js"></script>
-        <script src="./components/estatisticas.js"></script>
-        <script src="./components/editor.js"></script>
-        <script src="./components/aviso.js"></script>
-        <script src="./pages/diario/acoes.js"></script>
-        <script src="./pages/diario/eventos.js"></script>
-        <script src="./pages/diario/inicio.js"></script>
-    </body>
+    <script src="./js/menu-toggle.js"></script>
+    <script src="./data/entradas.js"></script>
+    <script src="./js/comum.js"></script>
+    <script src="./js/inicio.js"></script>
+</body>
 
 </html>
