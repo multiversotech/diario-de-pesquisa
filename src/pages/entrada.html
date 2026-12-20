@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrada · Diário de pesquisa</title>
+    <meta name="description" content="Uma entrada do diário de pesquisa de Mariana Sena.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E✍🏽%3C/text%3E%3C/svg%3E">
+    <script>try { const t = localStorage.getItem("diario-theme"); if (t) document.documentElement.dataset.theme = t } catch { }</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap">
+    <link rel="stylesheet" href="./styles/core.css">
+</head>
+
+<body>
+    <a class="skip" href="#main">Ir para o conteúdo</a>
+    <header class="header">
+        <div class="wrap nav-wrap">
+            <a class="brand" href="index.html"><span aria-hidden="true">✍🏽</span><span>Diário de pesquisa <small>by Mariana Sena</small></span></a>
+            <button class="menu-button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
+            <nav id="nav" aria-label="Principal">
+                <a href="index.html">Início</a>
+                <a href="diario.html" aria-current="page">Diário</a>
+                <a href="acompanhamento.html">Acompanhamento</a>
+                <a href="sobre.html">Sobre</a>
+            </nav>
+            <button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">◐</button>
+        </div>
+    </header>
+
+    <main id="main" class="inicio">
+        <noscript><p>Este site precisa de JavaScript para mostrar as entradas.</p></noscript>
+        <div id="entrada"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span>© 2026 Mariana Sena · Diário de pesquisa · Ciência da Computação</span>
+            <a href="https://github.com/mariisena">GitHub</a>
+        </div>
+    </footer>
+
+    <script src="./js/menu-toggle.js"></script>
+    <script src="./data/entradas.js"></script>
+    <script src="./js/comum.js"></script>
+    <script src="./js/entrada.js"></script>
+</body>
+
+</html>

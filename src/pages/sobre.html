@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sobre · Diário de pesquisa</title>
+    <meta name="description" content="Sobre o diário de pesquisa de Mariana Sena.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E✍🏽%3C/text%3E%3C/svg%3E">
+    <script>try { const t = localStorage.getItem("diario-theme"); if (t) document.documentElement.dataset.theme = t } catch { }</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap">
+    <link rel="stylesheet" href="./styles/core.css">
+</head>
+
+<body>
+    <a class="skip" href="#main">Ir para o conteúdo</a>
+    <header class="header">
+        <div class="wrap nav-wrap">
+            <a class="brand" href="index.html"><span aria-hidden="true">✍🏽</span><span>Diário de pesquisa <small>by Mariana Sena</small></span></a>
+            <button class="menu-button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
+            <nav id="nav" aria-label="Principal">
+                <a href="index.html">Início</a>
+                <a href="diario.html">Diário</a>
+                <a href="acompanhamento.html">Acompanhamento</a>
+                <a href="sobre.html" aria-current="page">Sobre</a>
+            </nav>
+            <button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">◐</button>
+        </div>
+    </header>
+
+    <main id="main" class="inicio">
+        <noscript><p>Este site precisa de JavaScript para mostrar as entradas.</p></noscript>
+        <header class="capa"><div class="wrap">
+            <h1>Sobre</h1>
+            <p>Quem escreve este diário e por que resolvi deixar tudo aberto.</p>
+        </div></header>
+        <div class="wrap">
+        <div class="prosa painel">
+            <h2>Oi, eu sou a Mariana! 👋🏽</h2>
+            <p>Estudo Ciência da Computação no CEUB e estou fazendo a minha primeira pesquisa de iniciação científica. Quero descobrir se dá para perceber uma ameaça cibernética cedo, antes que ela vire um incidente. A ideia é usar aprendizado de máquina para entender o comportamento normal de usuários e sistemas e notar quando algo foge dele.</p>
+            <p>Sou um pouco do contra: se a inteligência artificial me dá sete strings de busca, eu crio a oitava. Ela ajuda bastante, mas a nossa cabeça também tem que ser usada. 😂</p>
+
+            <h2>Por que um diário</h2>
+            <p>Depois de pronta, uma pesquisa parece que deu certo de primeira. A minha tem dúvidas, erros, recomeços e muita busca que trava no meio. Em dezembro de 2026, depois de repensar o rumo do projeto, decidi registrar cada dia dedicado a ele: o que fiz, o que decidi, o que foi difícil e o que aprendi.</p>
+            <p>No final, quero olhar para trás e entender como a pesquisa evoluiu, e também o quanto eu evoluí como pesquisadora. Se você quiser acompanhar todo o drama, fique à vontade. 😅</p>
+            <p><a href="entrada.html?dia=2026-12-10">Ler a primeira entrada</a></p>
+
+            <h2>Como ler as entradas</h2>
+            <p>Cada entrada começa com a minha nota pessoal. Depois vem a parte técnica, com atividades, decisões, tabelas e evidências. Se você só quer acompanhar a história, pode ficar na primeira parte.</p>
+            <p>Quando o texto de uma entrada passou por revisão, isso fica registrado no final dela.</p>
+        </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span>© 2026 Mariana Sena · Diário de pesquisa · Ciência da Computação</span>
+            <a href="https://github.com/mariisena">GitHub</a>
+        </div>
+    </footer>
+
+    <script src="./js/menu-toggle.js"></script>
+</body>
+
+</html>

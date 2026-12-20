@@ -1,0 +1,437 @@
+/* Tons: cada grupo de categorias tem uma cor (scripts/vocabulario.js) */
+.tom-menta { --tom: var(--menta); --tom-forte: var(--menta-forte); --tom-tinta: var(--menta-tinta) }
+.tom-rosa { --tom: var(--rosa); --tom-forte: var(--rosa-forte); --tom-tinta: var(--rosa-tinta) }
+.tom-lilas { --tom: var(--lilas); --tom-forte: var(--lilas-forte); --tom-tinta: var(--lilas-tinta) }
+.tom-azul { --tom: var(--azul); --tom-tinta: var(--azul-tinta) }
+.tom-pessego { --tom: var(--pessego); --tom-tinta: var(--pessego-tinta) }
+.tom-vermelho { --tom: var(--vermelho); --tom-tinta: var(--vermelho-tinta) }
+.tom-laranja { --tom: var(--laranja); --tom-tinta: var(--laranja-tinta) }
+.tom-amarelo { --tom: var(--amarelo); --tom-tinta: var(--amarelo-tinta) }
+.tom-ambar { --tom: var(--ambar); --tom-forte: var(--ambar-forte); --tom-tinta: var(--ambar-tinta) }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none
+}
+
+.card {
+    animation: subir .5s both cubic-bezier(.2, .7, .2, 1);
+    animation-delay: calc(var(--ordem, 0) * 60ms)
+}
+
+@keyframes subir {
+    from {
+        opacity: 0;
+        transform: translateY(18px)
+    }
+}
+
+.card a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--raio);
+    background: var(--paper);
+    box-shadow: var(--sombra);
+    color: inherit;
+    text-decoration: none;
+    transition: transform .25s, box-shadow .25s
+}
+
+.card a:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-alta)
+}
+
+.card a:focus-visible {
+    border-radius: var(--raio)
+}
+
+/* Parte colorida: o dia e a semana dele */
+.card-topo {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 22px 18px;
+    background: var(--tom);
+    color: var(--tom-tinta)
+}
+
+.dia {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: .9rem;
+    font-weight: 500;
+    line-height: 1.3
+}
+
+.dia b {
+    font-size: 3.3rem;
+    font-weight: 700;
+    letter-spacing: -.05em;
+    line-height: .85
+}
+
+.dia span {
+    display: block
+}
+
+.dia .mes-curto {
+    font-size: 1.05rem;
+    font-weight: 700
+}
+
+/* Humor do dia, acima da semana */
+.canto {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 8px
+}
+
+.humor {
+    font-size: 1.6rem;
+    line-height: 1
+}
+
+h1 .humor {
+    font-size: .8em
+}
+
+/* Semana: sete quadradinhos, como uma coluna do mapa de calor */
+.semana {
+    display: flex;
+    gap: 4px
+}
+
+.semana i {
+    width: 11px;
+    height: 11px;
+    border-radius: 3.5px;
+    background: var(--tom-tinta);
+    opacity: .14
+}
+
+.semana .tem {
+    opacity: .42
+}
+
+.semana .este {
+    opacity: 1
+}
+
+.card-corpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 22px
+}
+
+.card-corpo h4 {
+    font-size: 1.1rem
+}
+
+.card-corpo p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4
+}
+
+.card-base {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    font-size: .84rem;
+    color: var(--muted)
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px
+}
+
+.chips span {
+    padding: 4px 11px;
+    border-radius: 99px;
+    background: var(--tom);
+    color: var(--tom-tinta);
+    font-weight: 500
+}
+
+.seta {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--tom);
+    color: var(--tom-tinta);
+    font-size: 1.1rem;
+    transition: background .25s, color .25s, transform .25s
+}
+
+.card a:hover .seta {
+    background: var(--tom-tinta);
+    color: var(--tom);
+    transform: rotate(-45deg)
+}
+
+.etiqueta {
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: var(--tom);
+    color: var(--tom-tinta);
+    font-size: .84rem;
+    font-weight: 600
+}
+
+.etiqueta.forte {
+    background: var(--accent);
+    color: var(--on-accent)
+}
+
+/* Escolha entre grade e lista, na página Diário */
+.barra-lista {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px
+}
+
+.barra-lista .contagem {
+    margin: 0
+}
+
+.vista {
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 99px;
+    background: var(--paper);
+    box-shadow: var(--sombra)
+}
+
+.vista button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 99px;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s, color .2s
+}
+
+.vista button:hover {
+    color: var(--accent-ink)
+}
+
+.vista button[aria-pressed=true] {
+    background: var(--accent);
+    color: var(--on-accent)
+}
+
+.vista svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor
+}
+
+/* Lista empilhada: um dia por linha, mais baixo que o card da grade */
+.empilhada .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px
+}
+
+.empilhada .card-topo {
+    padding-block: 14px
+}
+
+.empilhada .card-corpo {
+    gap: 12px;
+    padding-block: 16px
+}
+
+.empilhada .card-corpo p {
+    -webkit-line-clamp: 2
+}
+
+/* Carrossel da página inicial: um card por vez; a folga em volta deixa a sombra aparecer */
+.carrossel {
+    display: flex;
+    gap: 32px;
+    margin: -16px -16px 0;
+    padding: 16px 16px 32px;
+    overflow-x: auto;
+    scroll-padding-inline: 16px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    list-style: none
+}
+
+.carrossel::-webkit-scrollbar {
+    display: none
+}
+
+.carrossel .card {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always
+}
+
+.passar,
+.passar span {
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.passar {
+    gap: 14px
+}
+
+.passar[hidden] {
+    display: none
+}
+
+.passar button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: var(--sombra);
+    color: var(--accent-ink);
+    font: inherit;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: background .2s, color .2s
+}
+
+.passar > button:hover {
+    background: var(--accent);
+    color: var(--on-accent)
+}
+
+.passar span button {
+    width: 28px;
+    background: none;
+    box-shadow: none
+}
+
+.passar span button::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 99px;
+    background: var(--accent);
+    opacity: .3;
+    transition: width .25s, opacity .25s
+}
+
+.passar span button[aria-current] {
+    width: 42px
+}
+
+.passar span button[aria-current]::before {
+    width: 28px;
+    opacity: 1
+}
+
+@media(min-width:700px) {
+    .empilhada .card a {
+        flex-direction: row
+    }
+
+    .empilhada .card-topo {
+        flex: 0 0 310px;
+        align-items: center
+    }
+
+    .empilhada .card-corpo {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 24px
+    }
+
+    .empilhada .card-corpo > * {
+        grid-column: 1
+    }
+
+    .empilhada .card-corpo .card-base {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        margin: 0
+    }
+
+    .empilhada .card-corpo h4 ~ .card-base {
+        grid-row-end: span 3
+    }
+
+    .card.destaque a {
+        flex-direction: row
+    }
+
+    .card.destaque .card-topo {
+        flex: 0 0 32%;
+        flex-direction: column;
+        align-items: start;
+        background: linear-gradient(150deg, var(--tom), var(--tom-forte))
+    }
+
+    .card.destaque .canto {
+        align-items: start;
+        gap: 14px
+    }
+
+    .card.destaque .humor {
+        font-size: 2.6rem
+    }
+
+    .card.destaque .dia b {
+        font-size: 5.6rem
+    }
+
+    .card.destaque .card-corpo {
+        padding: 24px 26px
+    }
+
+    .card.destaque p {
+        font-size: 1.1rem;
+        -webkit-line-clamp: 6
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .card {
+        animation: none
+    }
+
+    .card a:hover,
+    .card a:hover .seta {
+        transform: none
+    }
+}
